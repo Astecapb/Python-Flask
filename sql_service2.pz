@@ -1,0 +1,40 @@
+from app.models.cliente import Cliente
+from app.models.produto import Produto
+from app.models.venda import Venda
+from app import db
+
+class ClienteService:
+    @staticmethod
+    def criar(nome, email):
+        cliente = Cliente(nome=nome, email=email)
+        db.session.add(cliente)
+        db.session.commit()
+        return cliente
+
+    @staticmethod
+    def listar():
+        return Cliente.query.all()
+
+    @staticmethod
+    def buscar(id):
+        return Cliente.query.get(id)
+
+    @staticmethod
+    def atualizar(id, nome, email):
+        cliente = Cliente.query.get(id)
+        if cliente:
+            cliente.nome = nome
+            cliente.email = email
+            db.session.commit()
+        return cliente
+
+    @staticmethod
+    def deletar(id):
+        cliente = Cliente.query.get(id)
+        if cliente:
+            db.session.delete(cliente)
+            db.session.commit()
+
+    @staticmethod
+    def contar():
+        return Cliente.query.count()
